@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Góc Học Tập Lớp 12</title>
+<style>
+:root{
+  --main:#0ea5e9;
+  --bg:#f7fbff;
+  --card:#fff;
+  --muted:#64748b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial;background:var(--bg);color:#0b1220}
+header{background:linear-gradient(90deg,#ffffff,#f0fbff);padding:18px 12px;box-shadow:0 6px 18px rgba(2,6,23,0.06);position:sticky;top:0;z-index:50}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--main),#0369a1);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;box-shadow:0 8px 24px rgba(14,165,233,0.12)}
+h1{font-size:20px;margin:0}
+.lead{color:var(--muted);font-size:13px}
+
+/* layout */
+.container{max-width:1200px;margin:28px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+
+/* card */
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,0.06);transition:transform .18s;cursor:pointer;display:flex;flex-direction:column;min-height:340px}
+.card:hover{transform:translateY(-8px)}
+.card .art{height:200px;background:#eef9ff;display:flex;align-items:center;justify-content:center;padding:12px}
+.card .art img{width:100%;height:100%;object-fit:contain}
+.card .info{padding:16px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.card h3{margin:6px 0 6px;font-size:18px;color:var(--main)}
+.card p{margin:0;color:var(--muted);font-size:14px;text-align:center}
+.card .open{margin-top:12px;background:linear-gradient(135deg,var(--main),#0369a1);color:#fff;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;font-weight:700;box-shadow:0 8px 18px rgba(3,105,161,0.08)}
+
+/* subject page */
+.subject-wrapper{max-width:1100px;margin:18px auto;padding:18px;background:linear-gradient(180deg,#fff,#fbfdff);border-radius:14px;box-shadow:0 14px 36px rgba(2,6,23,0.06)}
+.back{display:inline-block;margin-bottom:14px;color:var(--main);font-weight:700;cursor:pointer}
+.subject-head{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.subject-head img{width:120px;height:120px;object-fit:contain;border-radius:12px}
+.subject-head h2{margin:0}
+.hk-tabs{display:flex;gap:8px;margin-top:12px}
+.hk-tab{padding:8px 12px;border-radius:10px;background:#eef2f7;cursor:pointer;font-weight:700}
+.hk-tab.active{background:var(--main);color:#fff}
+.chapter-list{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+.chapter{background:var(--card);padding:12px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 16px rgba(2,6,23,0.03)}
+.chapter .left{display:flex;gap:12px;align-items:center}
+.num{width:36px;height:36;border-radius:8px;background:linear-gradient(135deg,var(--main),#0369a1);color:white;display:flex;align-items:center;justify-content:center;font-weight:800}
+.chapter .meta{font-weight:700}
+.actions{display:flex;gap:8px}
+.actions button{border:0;background:var(--main);color:#fff;padding:8px 10px;border-radius:8px;cursor:pointer;font-weight:700}
+.actions button.pdf{background:#0f172a}
+
+/* responsive */
+@media(max-width:640px){
+  .card{min-height:300px}
+  .card .art{height:160px}
+  .subject-head img{width:96px;height:96px}
+  .grid{gap:14px;padding:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="logo">GHT</div>
+      <div>
+        <h1>Góc Học Tập Lớp 12</h1>
+        <div class="lead">HK1 & HK2 </div>
+      </div>
+    </div>
+    <nav>
+	<button class="open" onclick="goHome()" style="display:none" id="navBack">← Trang chủ</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME GRID -->
+  <section id="home" aria-label="Trang chủ">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- SUBJECT DETAIL (SPA) -->
+  <section id="subject" style="display:none">
+    <div class="subject-wrapper" id="subjectWrapper">
+      <div class="back" onclick="goHome()">← Quay lại Trang chủ</div>
+      <div class="subject-head">
+        <img id="subjectImg" src="" alt="">
+        <div>
+          <h2 id="subjectTitle">Môn</h2>
+          <div id="subjectDesc" style="color:var(--muted);margin-top:6px">Miêu tả ngắn</div>
+          <div class="hk-tabs" style="margin-top:12px">
+            <div class="hk-tab active" id="tab1" onclick="showHK('hk1')">HK1</div>
+            <div class="hk-tab" id="tab2" onclick="showHK('hk2')">HK2</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chapter-list" id="chapters"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ---------- DATA: chương HK1/HK2 cho mỗi môn ---------- */
+const DATA = {
+  toan:{
+    title:'Toán học', img:'https://cdn-icons-png.flaticon.com/512/223/223284.png',
+    desc:'Đại số, Giải tích, Hình học — chương chuyên sâu lớp 12',
+    hk1:['Hàm số và đồ thị','Giới hạn và tính liên tục','Đạo hàm và ứng dụng','Nguyên hàm & tích phân cơ bản','Luyện đề HK1'],
+    hk2:['Tích phân nâng cao','Hình học không gian','Số phức','Ôn luyện & đề thi']
+  },
+  vatly:{
+    title:'Vật lý', img:'https://cdn-icons-png.flaticon.com/512/3523/3523063.png',
+    desc:'Cơ học, dao động, sóng, điện xoay chiều, quang học',
+    hk1:['Dao động cơ','Sóng cơ & âm học','Dòng điện một chiều','Nhiệt học cơ bản'],
+    hk2:['Dòng điện xoay chiều','Từ trường','Quang học','Hạt nhân & ứng dụng']
+  },
+  hoahoc:{
+    title:'Hóa học', img:'https://cdn-icons-png.flaticon.com/512/4264/4264889.png',
+    desc:'Hóa vô cơ & hữu cơ, phản ứng và bài tập định lượng',
+    hk1:['Hóa vô cơ cơ bản','Este & Lipit','Cacbohidrat','Phản ứng oxi hóa khử'],
+    hk2:['Amin – Protein','Polime & vật liệu','Điện hóa','Ôn tập & đề thi']
+  },
+  sinhhoc:{
+    title:'Sinh học', img:'https://cdn-icons-png.flaticon.com/512/3418/3418886.png',
+    desc:'Tế bào, di truyền, tiến hóa, sinh thái học',
+    hk1:['Tế bào và các cơ chế','Di truyền học cơ bản','Quy luật di truyền','Sinh học phân tử cơ bản'],
+    hk2:['Tiến hóa','Sinh thái học','Ứng dụng công nghệ sinh học','Ôn tập tổng hợp']
+  },
+  nguvan:{
+    title:'Ngữ văn', img:'https://cdn-icons-png.flaticon.com/512/2933/2933245.png',
+    desc:'Phân tích tác phẩm, nghị luận, kỹ năng làm bài văn',
+    hk1:['Văn học phong trào','Thơ hiện đại','Phân tích đoạn trích','Nghị luận xã hội cơ bản'],
+    hk2:['Truyện ngắn hiện đại','Kỹ năng nghị luận văn học','Ôn tập theo tác phẩm','Đề minh họa']
+  },
+  tienganh:{
+    title:'Tiếng Anh', img:'https://cdn-icons-png.flaticon.com/512/427/427112.png',
+    desc:'Ngữ pháp, từ vựng, kỹ năng đọc nghe viết nói',
+    hk1:['Tenses & câu cơ bản','Reading skills','Vocabulary theo chủ đề','Listening practice'],
+    hk2:['Writing (essay & letter)','Advanced grammar','Speaking practice','Mock tests']
+  },
+  lichsu:{
+    title:'Lịch sử', img:'https://cdn-icons-png.flaticon.com/512/2521/2521726.png',
+    desc:'Các thời kỳ lịch sử Việt Nam và thế giới',
+    hk1:['Cách mạng Việt Nam giai đoạn 1919-1945','Kháng chiến chống Pháp','Phong trào thế giới giữa thế kỷ XX'],
+    hk2:['Việt Nam 1954-1975','Thế giới sau 1975','Ôn tập & đề thi']
+  },
+  dialy:{
+    title:'Địa lý', img:'https://cdn-icons-png.flaticon.com/512/1077/1077991.png',
+    desc:'Tự nhiên, dân cư, kinh tế, địa lý vùng miền',
+    hk1:['Tự nhiên Việt Nam','Khí hậu & đất đai','Dân cư và phân bố','Kinh tế vùng'],
+    hk2:['Địa lý ngành','Địa lý địa phương','Bản đồ & kỹ năng đọc bản đồ','Ôn tập']
+  },
+  ktpl:{
+    title:'Kinh tế & Pháp luật', img:'https://cdn-icons-png.flaticon.com/512/3262/3262928.png',
+    desc:'Kiến thức kinh tế cơ bản và pháp luật công dân',
+    hk1:['Kinh tế cơ bản','Cung cầu & thị trường','Hệ thống pháp luật cơ bản'],
+    hk2:['Pháp luật về quyền công dân','Chính sách kinh tế','Tình huống thực tế & ôn tập']
+  },
+  tinhoc:{
+    title:'Tin học', img:'https://cdn-icons-png.flaticon.com/512/2965/2965879.png',
+    desc:'Lập trình cơ bản, CSDL, Excel và ứng dụng CNTT',
+    hk1:['Lập trình cơ bản (python/pascal)','Cơ sở dữ liệu cơ bản','Ứng dụng văn phòng'],
+    hk2:['Thuật toán & cấu trúc dữ liệu','CSDL nâng cao','Đồ án & thực hành']
+  }
+};
+
+/* ---------- Render home grid ---------- */
+const grid = document.getElementById('grid');
+Object.keys(DATA).forEach(key=>{
+  const s = DATA[key];
+  const card = document.createElement('article');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="art"><img src="${s.img}" alt="${s.title}"></div>
+    <div class="info">
+      <div>
+        <h3>${s.title}</h3>
+        <p>${s.desc}</p>
+      </div>
+      <div><button class="open" onclick="openSubject('${key}', event)">Mở</button></div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+/* ---------- SPA logic ---------- */
+const homeSection = document.getElementById('home');
+const subjectSection = document.getElementById('subject');
+const subjectImg = document.getElementById('subjectImg');
+const subjectTitle = document.getElementById('subjectTitle');
+const subjectDesc = document.getElementById('subjectDesc');
+const chaptersEl = document.getElementById('chapters');
+const navBackBtn = document.getElementById('navBack');
+
+let current = null;
+
+function openSubject(key, ev){
+  ev.stopPropagation && ev.stopPropagation();
+  current = key;
+  const data = DATA[key];
+  // show subject area
+  homeSection.style.display = 'none';
+  subjectSection.style.display = 'block';
+  navBackBtn.style.display = 'inline-block';
+  subjectImg.src = data.img;
+  subjectTitle.textContent = data.title;
+  subjectDesc.textContent = data.desc;
+  // activate hk1 by default
+  document.getElementById('tab1').classList.add('active');
+  document.getElementById('tab2').classList.remove('active');
+  renderChapters('hk1');
+  // scroll to top of subject
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function goHome(){
+  current = null;
+  subjectSection.style.display = 'none';
+  homeSection.style.display = 'block';
+  navBackBtn.style.display = 'none';
+  document.getElementById('tab1').classList.add('active');
+  document.getElementById('tab2').classList.remove('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showHK(hk){
+  document.getElementById('tab1').classList.toggle('active', hk==='hk1');
+  document.getElementById('tab2').classList.toggle('active', hk==='hk2');
+  renderChapters(hk);
+}
+
+function renderChapters(hk){
+  chaptersEl.innerHTML = '';
+  if(!current) return;
+  const list = DATA[current][hk] || [];
+  list.forEach((title, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'chapter';
+    div.innerHTML = `
+      <div class="left">
+        <div class="num">${idx+1}</div>
+        <div class="meta">${title}</div>
+      </div>
+      <div class="actions">
+        <button onclick="search('${encodeURIComponent(title)}','youtube')">🎥</button>
+        <button onclick="search('${encodeURIComponent(title)}','google')">🔍</button>
+        <button class="pdf" onclick="search('${encodeURIComponent(title)}','pdf')">📄</button>
+      </div>
+    `;
+    chaptersEl.appendChild(div);
+  });
+}
+
+/* search helpers (open new tab) */
+function search(qEncoded, mode){
+  const q = decodeURIComponent(qEncoded) + ' ' + (DATA[current]?.title || '');
+  let url = '';
+  if(mode === 'youtube') url = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' bài tập');
+  else if(mode === 'google') url = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' bài tập');
+  else url = 'https://www.google.com/search?q=' + encodeURIComponent(q + ' filetype:pdf');
+  window.open(url, '_blank', 'noopener');
+}
+
+/* keyboard: Esc to home */
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') goHome();
+});
+</script>
+</body>
+</html>
